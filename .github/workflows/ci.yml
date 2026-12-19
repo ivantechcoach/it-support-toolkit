@@ -14,9 +14,9 @@ jobs:
       - name: Syntax check
         run: bash -n bash/system-health.sh bash/network-diagnostics.sh
       - name: Smoke test system health
-        run: ./bash/system-health.sh
+        run: bash bash/system-health.sh
       - name: Smoke test network diagnostics
-        run: ./bash/network-diagnostics.sh --target example.com
+        run: bash bash/network-diagnostics.sh --target example.com
 
   powershell:
     runs-on: windows-latest
