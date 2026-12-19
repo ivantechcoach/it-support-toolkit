@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  bash:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Syntax check
+        run: bash -n bash/system-health.sh bash/network-diagnostics.sh
+      - name: Smoke test system health
+        run: ./bash/system-health.sh
+      - name: Smoke test network diagnostics
+        run: ./bash/network-diagnostics.sh --target example.com
+
+  powershell:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Parse check
+        shell: pwsh
+        run: |
+          foreach ($file in Get-ChildItem powershell/*.ps1) {
+            $tokens = $null; $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile($file.FullName, [ref]$tokens, [ref]$errors) | Out-Null
+            if ($errors.Count -gt 0) { throw "Parse errors in $($file.Name): $errors" }
+          }
+      - name: Smoke test system health
+        shell: pwsh
+        run: ./powershell/Get-SystemHealth.ps1
