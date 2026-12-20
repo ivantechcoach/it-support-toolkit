@@ -1,6 +1,6 @@
 # IT Support Toolkit
 
-Read-only diagnostic scripts for Level 1–2 IT support on Windows, Linux and macOS, by [Jaime Iván Rodríguez Morales (Ivan Tech Coach)](https://ivantechcoach.com) — IT Support Specialist (N1–N2) with 20+ years in technical support, infrastructure, networking and cybersecurity.
+Read-only diagnostic scripts for Level 1–2 IT support on Windows, Linux and macOS, by [Jaime Ivan Rodríguez Morales (Ivan Tech Coach)](https://ivantechcoach.com) — IT Support Specialist (N1–N2) with 20+ years in technical support, infrastructure, networking and cybersecurity.
 
 Every script in this repository is **read-only**: it collects information and prints a report. Nothing is installed, changed, deleted or sent anywhere, and no administrator rights are required. Reports can optionally be saved to a local text file to attach to a support ticket.
 
